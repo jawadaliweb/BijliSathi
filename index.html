@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bijli Saathi draft</title>
+<meta name="claude:search" content="A draft of an electricity helper app for homes in Pakistan, in English, Urdu and Pashto. A person adds meter readings, checks whether an appliance fits today’s unit limit, compares bills and finds complaint contacts. Big buttons on a simple phone layout.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--card:#fff;--ink:#202124;--mute:#5f6368;--brand:#1a73e8;--on:#fff;--line:#dadce0;--g:#137333;--y:#a05a00;--r:#c5221f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif}
+[dir=rtl] body{font-family:'Noto Naskh Arabic',serif;line-height:1.8}
+main{max-width:26rem;margin:auto;padding:16px}
+.top{display:flex;gap:8px;justify-content:space-between;margin:-16px -16px 20px;padding:14px 16px;background:var(--brand)}
+button,a.btn,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 16px;min-height:48px}
+button,a.btn{cursor:pointer;font-weight:500;text-decoration:none;text-align:center;display:block}
+.top button,.top select{border-radius:24px;border-color:#fff;color:var(--brand)}
+.primary{background:var(--brand)!important;color:var(--on)!important;border-color:var(--brand)!important;border-radius:24px!important;width:100%}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+h1{font-size:1.5rem;font-weight:500;margin:6px 0 12px}p{margin:8px 0}
+.meter{border-radius:24px;background:var(--brand);color:#fff;padding:20px 16px;text-align:center}
+.big{font-size:6rem;line-height:1.15;font-weight:400;direction:ltr}
+.state{color:var(--c);font-weight:500;font-size:1.2rem}
+.meter .state{display:inline-block;background:#fff;border-radius:24px;padding:4px 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff66;margin-top:16px;padding-top:12px}.stats b{display:block;font-size:1.6rem;font-weight:500}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tiles button{min-height:116px;border-radius:16px;background:#e8f0fe;border-color:#d2e3fc;color:#174ea6}
+.tiles span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--brand);color:#fff}
+.tiles svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-weight:500;color:var(--mute);margin-top:14px}
+input,select,textarea{width:100%}input{font-size:1.4rem}
+textarea{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;min-height:9rem}
+.stack>*{margin-top:10px;width:100%}
+.box{background:#f8f9fa;border-radius:16px;padding:16px;margin-top:16px}
+small{color:var(--mute);display:block;margin-top:14px}bdi{direction:ltr;unicode-bidi:isolate}
+body{background:#f6f8fc;min-height:100vh}
+.top{align-items:center;margin:-16px -16px 16px;padding:12px 16px}
+.top button,.top select{width:auto;min-height:42px;padding:6px 14px;border:0;background:#fff}
+.brand{color:#fff;font-size:1.25rem;font-weight:500;margin-inline-end:auto;direction:ltr}
+.top:has(.brand){padding-bottom:76px;margin-bottom:0}
+#voice{margin:0 0 8px}#voice:empty{margin:0}
+#voice:empty+.meter{margin-top:-60px}
+.meter{background:#fff;color:var(--ink);box-shadow:0 2px 10px #3c40432e}
+.meter .state{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.ring{position:relative;width:200px;margin:16px auto 8px;direction:ltr}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke:#e8eaed}
+.ring .arc{stroke:var(--c);stroke-linecap:round}
+.ring .big{position:absolute;inset:0;display:grid;place-items:center;font-size:4.5rem;color:var(--ink)}
+.stats{border-top-color:var(--line)}
+.tiles button{background:#fff;color:var(--ink);border:0;box-shadow:0 1px 4px #3c404333;min-height:124px}
+.tiles button:nth-child(2) span{background:#188038}
+.tiles button:nth-child(3) span{background:#e37400}
+.tiles button:nth-child(4) span{background:#d93025}
+input,select,textarea{background:#fff}
+h1+label,h1~label{color:var(--ink)}
+.box{background:#e8f0fe}
+.guide{margin-top:16px}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 4px #3c404333;padding:14px 16px;margin:10px 0}
+ul.card{padding-inline-start:36px}li{margin:6px 0}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+.tag{font-weight:500;color:var(--g);margin-top:18px}
+ol{margin:8px 0 0;padding-inline-start:22px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.pick button{padding:10px 4px;border-radius:16px;font-size:.95rem;line-height:1.4}
+.pick span{display:block;font-size:2rem}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.chips button{padding:6px 2px;border-radius:24px;font-size:.85rem;line-height:1.3}
+[aria-pressed=true]{border:2px solid var(--brand)!important;background:#e8f0fe!important;color:#174ea6!important}
+.res{background:#fff;border-radius:20px;box-shadow:0 2px 10px #3c40432e;padding:16px;margin-top:16px;text-align:center}
+.num{font-size:3.5rem;line-height:1.2}
+.bar{height:12px;border-radius:8px;background:#e8eaed;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--c)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T={
+today:['Use up to this many units a day','ایک دن میں اتنے یونٹ تک استعمال کریں','په یوه ورځ کې تر دومره یونټو ولګوئ'],
+ok:['You are doing well','آپ ٹھیک چل رہے ہیں','تاسو ښه روان یاست'],
+care:['Be careful','احتیاط کریں','احتیاط وکړئ'],
+over:['You have reached the limit','حد پوری ہو گئی','حد پوره شو'],
+left:['Units left','باقی یونٹ','پاتې یونټ'],days:['Days left','باقی دن','پاتې ورځې'],
+meter:['Meter','میٹر','میټر'],bill:['My bill','میرا بل','زما بل'],use:['Can I use it?','کیا میں چلا سکتا ہوں؟','چلولی یې شم؟'],help:['Help','مدد','مرسته'],
+back:['Back','واپس','شاته'],listen:['Listen','سنیں','واورئ'],
+now:['Number on the meter now','میٹر پر موجودہ نمبر','د میټر اوسنی نمبر'],
+old:['Reading on your last bill','پچھلے بل کی ریڈنگ','د تېر بل ریډنګ'],
+limit:['Monthly unit limit','ماہانہ یونٹ کی حد','د میاشتې د یونټو حد'],
+save:['Save','محفوظ کریں','خوندي کړئ'],
+low:['This number is lower than the last bill. Check it.','یہ نمبر پچھلے بل سے کم ہے۔ دوبارہ دیکھیں۔','دا نمبر له تېر بل څخه کم دی. بیا یې وګورئ.'],
+pick:['Choose an appliance','چیز چنیں','وسیله وټاکئ'],watt:['Watts','واٹ','واټ'],time:['How long?','کتنی دیر؟','څومره وخت؟'],
+uses:['Units this will use','یہ اتنے یونٹ لے گا','دا به دومره یونټه مصرف کړي'],share:['Share of today’s limit','آج کی حد کا حصہ','د نن د حد برخه'],
+bu:['Units on this bill','اس بل کے یونٹ','د دې بل یونټ'],bd:['Days on this bill','اس بل کے دن','د دې بل ورځې'],bp:['Units on last bill (30 days)','پچھلے بل کے یونٹ (30 دن)','د تېر بل یونټ (30 ورځې)'],
+check:['Check bill','بل چیک کریں','بل وګورئ'],
+high:['Much higher than last time. Check your meter and appliances.','پچھلی بار سے بہت زیادہ۔ میٹر اور سامان چیک کریں۔','له تېر ځل ډېر زیات دی. میټر او وسایل وګورئ.'],
+norm:['No sudden rise found.','اچانک اضافہ نظر نہیں آیا۔','ناڅاپي زیاتوالی ونه لیدل شو.'],
+long:['This bill covers more than 31 days.','یہ بل 31 دن سے زیادہ کا ہے۔','دا بل له 31 ورځو زیات دی.'],
+per:['Units for 30 days','30 دن کے حساب سے یونٹ','د 30 ورځو یونټ'],
+c118:['Call 118','118 پر کال کریں','118 ته زنګ ووهئ'],sms:['SMS 8118','8118 پر ایس ایم ایس','8118 ته مسیج'],
+office:['Peshawar circle office','پشاور سرکل دفتر','د پېښور سرکل دفتر'],cell:['PESCO complaint cell','پیسکو شکایت سیل','د پیسکو د شکایت څانګه'],
+tk:['Your ticket number','آپ کا ٹکٹ نمبر','ستاسو د ټکټ نمبر'],saved:['Saved','محفوظ ہو گیا','خوندي شو'],
+done:['I already complained to PESCO','میں پیسکو کو شکایت کر چکا ہوں','ما پیسکو ته شکایت کړی دی'],
+mail:['Open email to NEPRA','نیپرا کو ای میل کھولیں','نیپرا ته ایمیل خلاص کړئ'],
+note:['Draft app. Figures are estimates. Urdu and Pashto wording needs checking by a native speaker.','یہ ابتدائی نمونہ ہے۔ اعداد صرف اندازہ ہیں۔','دا لومړنۍ بېلګه ده. شمېرې یوازې اټکل دي.'],
+novoice:['This phone has no voice for this language. The real app will play recorded audio.','اس فون میں اس زبان کی آواز نہیں۔ اصل ایپ ریکارڈ شدہ آواز چلائے گی۔','په دې فون کې د دې ژبې غږ نشته. اصلي ایپ به ثبت شوی غږ غږوي.']};
+let S={l:0,old:4500,now:4620,days:12,limit:200,tk:''},view='home';
+try{Object.assign(S,JSON.parse(localStorage.getItem('bs')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('bs',JSON.stringify(S))}catch(e){}};
+const t=k=>T[k][S.l],$=i=>document.getElementById(i);
+function calc(){const used=S.now-S.old,left=Math.max(0,S.limit-used),daily=left/Math.max(1,S.days),passed=Math.max(1,30-S.days),pace=used/passed*30;
+const st=used>=S.limit?['over','--r']:pace>S.limit*.9?['care','--y']:['ok','--g'];return{used,left,daily:Math.floor(daily),st}}
+const field=(id,k,v)=>`<label for="${id}">${t(k)}</label><input id="${id}" type="number" min="0" inputmode="numeric" value="${v}">`;
+const V={
+home(){const c=calc();return`<div class="meter" style="--c:var(${c.st[1]})"><div class="state">${t(c.st[0])}</div><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" stroke-dasharray="327" stroke-dashoffset="${327*(1-Math.min(1,Math.max(0,c.used/S.limit)))}"/></svg><div class="big">${c.daily}</div></div><div>${t('today')}</div><div class="stats"><div><b>${c.left}</b>${t('left')}</div><div><b>${S.days}</b>${t('days')}</div></div></div>
+<div class="tiles">${[['meter','M4 8h3l2-3h6l2 3h3v11H4z M12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6'],['bill','M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6'],['use','M9 3v5 M15 3v5 M6 8h12v3a6 6 0 0 1-12 0z M12 17v4'],['help','M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2']].map(([k,i])=>`<button data-go="${k}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${i}"/></svg></span>${t(k)}</button>`).join('')}</div><button class="primary guide" data-go="guide">📘 ${t('guide')}</button><small>${t('note')}</small>`},
+meter(){return`<h1>${t('meter')}</h1>${field('now','now',S.now)}${field('old','old',S.old)}${field('days','days',S.days)}${field('limit','limit',S.limit)}<p id="msg" class="state" style="--c:var(--r)"></p><button class="primary" id="save">${t('save')}</button>`},
+use(){return`<h1>${t('use')}</h1><label>${t('pick')}</label><div class="pick">${AP.map((a,i)=>`<button data-a="${i}" aria-pressed="${i==U.i}"><span aria-hidden="true">${a[0]}</span>${a[2][S.l]}</button>`).join('')}</div><label>${t('time')}</label><div class="chips">${TM.map(x=>`<button data-m="${x[0]}" aria-pressed="${x[0]==U.m}">${x[1][S.l]}</button>`).join('')}</div><div id="out" aria-live="polite"></div><details class="card"><summary>${t('watt')}: <b id="wv">${U.w}</b></summary>${field('w','watt',U.w)}</details>`},
+bill(){return`<h1>${t('bill')}</h1>${field('u','bu',230)}${field('d','bd',33)}${field('p','bp',170)}<p></p><button class="primary" id="chk">${t('check')}</button><div id="out"></div>`},
+help(){return`<h1>${t('help')}</h1><div class="stack">${[['c118','tel:118','118'],['sms','sms:8118','8118'],['office','tel:0919212523','091 9212523'],['cell','tel:03701341078','0370 1341078']].map(x=>`<a class="btn" href="${x[1]}">📞 ${t(x[0])}<br><bdi>${x[2]}</bdi></a>`).join('')}</div>
+${'<label for="tk">'+t('tk')+'</label>'}<input id="tk"><p></p><button class="primary" id="stk">${t('save')}</button>
+<div class="box"><label><input type="checkbox" id="did" style="width:auto;min-height:0"> ${t('done')}</label><div id="mailbox" hidden><textarea id="draft" aria-label="Email draft" dir="ltr"></textarea><a class="btn primary" id="mail">${t('mail')}</a><p><bdi>cad@nepra.org.pk | +92 51 2013200</bdi></p></div></div>`}};
+T.guide=['Guide: all features','رہنما: تمام سہولتیں','لارښود: ټولې اسانتیاوې'];
+T.ready=['Works in this draft','اس نمونے میں موجود','په دې بېلګه کې شته'];
+T.soon=['Coming later: how it will work','بعد میں: یہ کیسے کام کرے گا','وروسته: دا به څنګه کار کوي'];
+T.hold=['On hold until the 200-unit rule is clear','200 یونٹ کا قانون واضح ہونے تک مؤخر','د 200 یونټو د قانون تر روښانه کېدو ځنډول شوی'];
+const R=[
+[['Daily limit and warning','روزانہ حد اور وارننگ','ورځنی حد او خبرداری'],['Tap Meter, enter your numbers and Save. Home shows the units for each day.','میٹر دبائیں، نمبر لکھیں اور محفوظ کریں۔ پہلی اسکرین روزانہ یونٹ دکھائے گی۔','میټر ووهئ، شمېرې ولیکئ او خوندي یې کړئ. لومړۍ پاڼه ورځني یونټونه ښيي.']],
+[['Can I use it?','کیا میں چلا سکتا ہوں؟','چلولی یې شم؟'],['Choose an appliance and time. See the units it uses.','چیز اور وقت چنیں، یونٹ دیکھیں۔','وسیله او وخت وټاکئ، یونټونه وګورئ.']],
+[['Bill check','بل چیک','د بل کتنه'],['Enter units and days from your bill, then tap Check bill.','بل کے یونٹ اور دن لکھیں، پھر بل چیک کریں۔','د بل یونټونه او ورځې ولیکئ، بیا بل وګورئ.']],
+[['Call for help','مدد کے لیے کال','د مرستې لپاره زنګ'],['Tap Help, then a phone button. Save your ticket number.','مدد دبائیں، پھر فون کا بٹن۔ ٹکٹ نمبر محفوظ کریں۔','مرسته ووهئ، بیا د تلیفون تڼۍ. د ټکټ نمبر خوندي کړئ.']],
+[['Email to NEPRA','نیپرا کو ای میل','نیپرا ته ایمیل'],['First complain to PESCO. Then tick the box in Help.','پہلے پیسکو کو شکایت کریں، پھر مدد میں خانہ ٹک کریں۔','لومړی پیسکو ته شکایت وکړئ، بیا په مرسته کې خانه په نښه کړئ.']],
+[['Language and Listen','زبان اور سننا','ژبه او اورېدل'],['Pick a language on Home. Listen needs a voice on your phone.','پہلی اسکرین پر زبان چنیں۔ آواز آپ کے فون پر منحصر ہے۔','په لومړۍ پاڼه ژبه وټاکئ. غږ ستاسو په تلیفون پورې اړه لري.']]];
+const L=[
+['Bill and meter photo reading','بل اور میٹر کی تصویر پڑھنا','د بل او میټر د عکس لوستل'],
+['Recorded Urdu and Pashto voice','ریکارڈ شدہ اردو اور پشتو آواز','ثبت شوی اردو او پښتو غږ'],
+['Spoken questions','بول کر سوال','په خولې پوښتنې'],
+['Reading, bill due date and follow-up reminders','ریڈنگ، آخری تاریخ اور فالو اپ کی یاد دہانی','د ریډنګ، وروستۍ نېټې او تعقیب یادونه'],
+['History and season warnings','پرانا ریکارڈ اور موسمی وارننگ','پخوانی ریکارډ او موسمي خبرداری'],
+['Savings plan','بچت کا منصوبہ','د سپما پلان'],
+['Complaint drafts in three languages and document checklist','تین زبانوں میں شکایت اور کاغذات کی فہرست','په درېیو ژبو شکایت او د اسنادو لېست'],
+['Evidence file for bills and photos','بل اور تصاویر کا ثبوت فولڈر','د بلونو او عکسونو د ثبوت دوسیه'],
+['Power outage diary','لوڈشیڈنگ ڈائری','د برېښنا د تګ ډایري'],
+['Family sharing and home goals','گھر والوں کے ساتھ شیئر اور اہداف','له کورنۍ سره شریکول او موخې'],
+['Success cards','کامیابی کارڈ','د بریا کارت'],
+['Rule and price change alerts','قانون اور قیمت بدلنے کی اطلاع','د قانون او بیې د بدلون خبرتیا'],
+['Full offline use','انٹرنیٹ کے بغیر استعمال','له انټرنیټ پرته کارول']];
+const steps=x=>`<ol>${x[S.l].split('|').map(s=>`<li>${s}</li>`).join('')}</ol>`;
+const H=[
+['Tap Meter.|Type the number on your meter and the last bill’s reading.|Enter days left and your unit limit.|Tap Save. Home shows units for each day.','میٹر دبائیں۔|میٹر کا نمبر اور پچھلے بل کی ریڈنگ لکھیں۔|باقی دن اور یونٹ کی حد لکھیں۔|محفوظ کریں۔ پہلی اسکرین روزانہ یونٹ دکھائے گی۔','میټر ووهئ.|د میټر شمېره او د تېر بل ریډنګ ولیکئ.|پاتې ورځې او د یونټو حد ولیکئ.|خوندي یې کړئ. لومړۍ پاڼه ورځني یونټونه ښيي.'],
+['Tap Can I use it?|Choose the appliance.|Check the watts and choose the time.|See the units it uses.','کیا میں چلا سکتا ہوں دبائیں۔|چیز چنیں۔|واٹ دیکھیں اور وقت چنیں۔|یونٹ دیکھیں۔','چلولی یې شم ووهئ.|وسیله وټاکئ.|واټ وګورئ او وخت وټاکئ.|یونټونه وګورئ.'],
+['Tap My bill.|Enter this bill’s units and days.|Enter last bill’s units.|Tap Check bill and read the result.','میرا بل دبائیں۔|اس بل کے یونٹ اور دن لکھیں۔|پچھلے بل کے یونٹ لکھیں۔|بل چیک کریں اور نتیجہ پڑھیں۔','زما بل ووهئ.|د دې بل یونټونه او ورځې ولیکئ.|د تېر بل یونټونه ولیکئ.|بل وګورئ او پایله ولولئ.'],
+['Tap Help.|Tap a phone button, starting with 118.|Write down the ticket number you get.|Type it and tap Save.','مدد دبائیں۔|فون کا بٹن دبائیں، پہلے 118۔|ملنے والا ٹکٹ نمبر لیں۔|نمبر لکھ کر محفوظ کریں۔','مرسته ووهئ.|د تلیفون تڼۍ ووهئ، لومړی 118.|د ټکټ شمېره واخلئ.|ویې لیکئ او خوندي یې کړئ.'],
+['Complain to PESCO first.|In Help, tick the box.|Fill in the blanks in the draft.|Open the email, read it and press send.','پہلے پیسکو کو شکایت کریں۔|مدد میں خانہ ٹک کریں۔|مسودے کی خالی جگہیں بھریں۔|ای میل کھولیں، پڑھیں اور بھیجیں۔','لومړی پیسکو ته شکایت وکړئ.|په مرسته کې خانه په نښه کړئ.|د مسودې خالي ځایونه ډک کړئ.|ایمیل خلاص کړئ، ویې لولئ او ویې لېږئ.'],
+['Choose your language on Home.|Tap Listen on any screen.|If there is no voice, ask someone to read.','پہلی اسکرین پر زبان چنیں۔|کسی بھی اسکرین پر سنیں دبائیں۔|آواز نہ ہو تو کسی سے پڑھوائیں۔','په لومړۍ پاڼه ژبه وټاکئ.|په هره پاڼه واورئ ووهئ.|که غږ نه وي، له چا وغواړئ چې ویې لولي.']];
+const P=[
+['Take a photo.|Check the numbers and confirm.','تصویر لیں۔|نمبر دیکھ کر تصدیق کریں۔','عکس واخلئ.|شمېرې وګورئ او تایید یې کړئ.'],
+['Tap Listen.|Hear the advice in your language.','سنیں دبائیں۔|اپنی زبان میں مشورہ سنیں۔','واورئ ووهئ.|په خپله ژبه مشوره واورئ.'],
+['Tap the microphone.|Ask: how much can I use today?','مائیک دبائیں۔|پوچھیں: آج کتنا چلا سکتا ہوں؟','مایک ووهئ.|وپوښتئ: نن څومره چلولی شم؟'],
+['Turn reminders on.|Do the task when the phone reminds you.','یاد دہانی آن کریں۔|یاد آنے پر کام کریں۔','یادونه چالانه کړئ.|چې فون یادونه وکړي، کار وکړئ.'],
+['Save readings every month.|See which months use the most.','ہر ماہ ریڈنگ محفوظ کریں۔|زیادہ خرچ والے مہینے دیکھیں۔','هره میاشت ریډنګ خوندي کړئ.|ډېر مصرف میاشتې وګورئ.'],
+['Add your appliances.|See where you can save units.','اپنا سامان شامل کریں۔|دیکھیں بچت کہاں ہو سکتی ہے۔','خپل وسایل ورزیات کړئ.|وګورئ چې سپما چېرې کېدای شي.'],
+['Choose your problem.|Check the documents, read the draft and send it.','مسئلہ چنیں۔|کاغذات دیکھیں، شکایت پڑھ کر بھیجیں۔','ستونزه وټاکئ.|اسناد وګورئ، شکایت ولولئ او ویې لېږئ.'],
+['Add bill and meter photos.|Open them when you complain.','بل اور میٹر کی تصاویر رکھیں۔|شکایت کے وقت کھولیں۔','د بل او میټر عکسونه خوندي کړئ.|د شکایت پر وخت یې خلاص کړئ.'],
+['Tap when power goes.|Tap again when it returns.','بجلی جانے پر دبائیں۔|واپس آنے پر دوبارہ دبائیں۔','چې برېښنا لاړه شي، ویې وهئ.|چې راشي، بیا یې ووهئ.'],
+['Invite a family member.|Both add readings and see the limit.','گھر کے فرد کو شامل کریں۔|دونوں ریڈنگ ڈالیں اور حد دیکھیں۔','د کور غړی ورزیات کړئ.|دواړه ریډنګ ولیکئ او حد وګورئ.'],
+['Finish a month under your limit.|Share the card without personal details.','مہینہ حد کے اندر مکمل کریں۔|ذاتی معلومات کے بغیر کارڈ بھیجیں۔','میاشت په حد کې پوره کړئ.|له شخصي معلوماتو پرته کارت شریک کړئ.'],
+['Allow alerts.|Read what changed.','اطلاع کی اجازت دیں۔|پڑھیں کیا بدلا۔','خبرتیاوو ته اجازه ورکړئ.|ولولئ چې څه بدل شوي.'],
+['Open the app without internet.|Add readings as usual.','انٹرنیٹ کے بغیر ایپ کھولیں۔|ریڈنگ معمول کے مطابق ڈالیں۔','له انټرنیټ پرته اپ خلاص کړئ.|ریډنګ د تل په شان ولیکئ.']];
+V.guide=()=>`<h1>${t('guide')}</h1><p class="tag">✓ ${t('ready')}</p>${R.map((r,i)=>`<div class="card"><b>${r[0][S.l]}</b>${steps(H[i])}</div>`).join('')}<p class="tag">${t('soon')}</p>${L.map((x,i)=>`<div class="card"><b>${x[S.l]}</b>${steps(P[i])}</div>`).join('')}<p class="card">${t('hold')}: <b>${['Six-month protection tracker','چھ ماہ کا ٹریکر','د شپږو میاشتو تعقیب'][S.l]}</b></p>`;
+function words(){const c=calc();return view=='home'?`${t(c.st[0])}. ${t('today')}: ${c.daily}`:$('app').innerText.slice(0,view=='guide'?4000:300)}
+function speak(){const code=['en','ur','ps'][S.l],s=window.speechSynthesis,v=s&&s.getVoices().find(v=>v.lang.startsWith(code));
+if(!v&&S.l){$('voice').textContent=t('novoice');return}if(!s){return}s.cancel();const u=new SpeechSynthesisUtterance(words());if(v)u.voice=v;s.speak(u)}
+const U={i:0,m:60,w:2000};
+const AP=[['🔥',2000,['Heater','ہیٹر','هیټر']],['👕',1000,['Iron','استری','اوتو']],['🚿',2000,['Geyser','گیزر','ګیزر']],['💧',750,['Water pump','پانی کی موٹر','د اوبو موټر']],['❄️',1500,['AC','اے سی','اې سي']],['🧺',500,['Washer','واشنگ مشین','د کالو مشین']]];
+const TM=[[15,['15 min','15 منٹ','15 دقیقې']],[30,['30 min','30 منٹ','30 دقیقې']],[60,['1 hour','1 گھنٹہ','1 ساعت']],[120,['2 hours','2 گھنٹے','2 ساعته']],[240,['4 hours','4 گھنٹے','4 ساعته']]];
+T.big1=['Uses a small part of today’s units','آج کے یونٹ کا تھوڑا حصہ لے گا','د نن د یونټو لږه برخه مصرفوي'];
+T.big2=['Uses a big part of today’s units','آج کے یونٹ کا بڑا حصہ لے گا','د نن د یونټو لویه برخه مصرفوي'];
+T.big3=['More than today’s limit','آج کی حد سے زیادہ','د نن له حد څخه زیات'];
+T.also=['Fans, fridge and lights also use today’s units.','پنکھے، فریج اور بتیاں بھی آج کے یونٹ استعمال کرتی ہیں۔','پکې، فریج او څراغونه هم د نن یونټونه مصرفوي.'];
+function estimate(){const u=U.w*U.m/60000,d=calc().daily,p=d?u/d*100:100,v=!d?['over','--r']:p>100?['big3','--r']:p>30?['big2','--y']:['big1','--g'];
+$('out').innerHTML=`<div class="res" style="--c:var(${v[1]})"><div>${t('uses')}</div><div class="num">${u<1?u.toFixed(2):u.toFixed(1)}</div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>${d?`<div>${t('share')}: <b>${Math.round(p)}%</b></div>`:''}<p class="state">${t(v[0])}</p><small>${t('also')}</small></div>`}
+function draw(){document.documentElement.dir=S.l?'rtl':'ltr';document.documentElement.lang=['en','ur','ps'][S.l];
+$('app').innerHTML=`<div class="top">${view=='home'?`<b class="brand">Bijli Saathi</b><select id="lang" aria-label="Language">${['English','اردو','پښتو'].map((n,i)=>`<option value="${i}"${i==S.l?' selected':''}>${n}</option>`).join('')}</select>`:`<button data-go="home">${t('back')}</button>`}<button id="say">🔊 ${t('listen')}</button></div><p id="voice" role="status"></p>${V[view]()}`;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;draw();scrollTo(0,0)});
+$('say').onclick=speak;
+if(view=='home')$('lang').onchange=e=>{S.l=+e.target.value;keep();draw()};
+if(view=='meter')$('save').onclick=()=>{const n=+$('now').value,o=+$('old').value;if(n<o){$('msg').textContent=t('low');return}Object.assign(S,{now:n,old:o,days:Math.min(31,Math.max(1,+$('days').value)),limit:Math.max(1,+$('limit').value)});keep();view='home';draw()};
+if(view=='use'){const press=(q,b)=>document.querySelectorAll(q).forEach(x=>x.setAttribute('aria-pressed',x==b));
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{U.i=+b.dataset.a;U.w=AP[U.i][1];$('w').value=U.w;$('wv').textContent=U.w;press('[data-a]',b);estimate()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{U.m=+b.dataset.m;press('[data-m]',b);estimate()});
+$('w').oninput=()=>{U.w=Math.max(0,+$('w').value);$('wv').textContent=U.w;estimate()};estimate()}
+if(view=='bill')$('chk').onclick=()=>{const u=+$('u').value,d=Math.max(1,+$('d').value),p=+$('p').value,n=Math.round(u/d*30);$('out').innerHTML=`<div class="box"><div>${t('per')}</div><h1>${n}</h1><p>${p&&n>p*1.2?'⚠️ '+t('high'):t('norm')}</p>${d>31?`<p>⚠️ ${t('long')}</p>`:''}</div>`};
+if(view=='help'){$('tk').value=S.tk;$('stk').onclick=()=>{S.tk=$('tk').value;keep();$('stk').textContent=t('saved')};
+const link=()=>$('mail').href='mailto:cad@nepra.org.pk?subject='+encodeURIComponent('Electricity complaint, PESCO ticket '+S.tk)+'&body='+encodeURIComponent($('draft').value);
+$('did').onchange=e=>{$('mailbox').hidden=!e.target.checked;$('draft').value=`Dear NEPRA Consumer Affairs,\n\nI complained to PESCO (ticket: ${S.tk||'____'}) but my problem is not solved.\nBill reference number: ____\nProblem: ____\n\nName and mobile number: ____`;link()};$('draft').oninput=link}}
+draw();
+</script>
+</body>
+</html>
